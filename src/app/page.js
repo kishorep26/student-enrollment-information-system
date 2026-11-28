@@ -4,7 +4,7 @@ import { useAuthContext } from '@/src/context/AuthContext'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 
-const page = () => {
+const Home = () => {
   const router = useRouter()
   const { user } = useAuthContext()
 
@@ -18,16 +18,16 @@ const page = () => {
         }
       })
     }
-  }, [user])
+  }, [user, router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50">
       {/* Navigation */}
-      <nav className="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+      <nav className="bg-white/80 backdrop-blur-md shadow-xs sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                 SEIS
               </span>
             </div>
@@ -48,7 +48,7 @@ const page = () => {
         <div className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Student Enrollment
-            <span className="block bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="block bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
               Information System
             </span>
           </h1>
@@ -73,7 +73,7 @@ const page = () => {
 
         {/* Features Grid */}
         <div className="grid md:grid-cols-3 gap-8 mt-20">
-          <div className="card bg-white/70 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
+          <div className="card bg-white/70 backdrop-blur-xs shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
             <div className="card-body">
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,7 +87,7 @@ const page = () => {
             </div>
           </div>
 
-          <div className="card bg-white/70 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
+          <div className="card bg-white/70 backdrop-blur-xs shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
             <div className="card-body">
               <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -101,7 +101,7 @@ const page = () => {
             </div>
           </div>
 
-          <div className="card bg-white/70 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
+          <div className="card bg-white/70 backdrop-blur-xs shadow-xl hover:shadow-2xl transition-shadow border border-white/20">
             <div className="card-body">
               <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -117,7 +117,7 @@ const page = () => {
         </div>
 
         {/* Stats Section */}
-        <div className="mt-20 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl shadow-xl p-8">
+        <div className="mt-20 bg-linear-to-r from-blue-600 to-indigo-600 rounded-2xl shadow-xl p-8">
           <div className="grid md:grid-cols-3 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-white mb-2">6+</div>
@@ -147,4 +147,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Home

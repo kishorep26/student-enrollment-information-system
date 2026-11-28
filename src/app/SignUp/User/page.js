@@ -26,7 +26,7 @@ const UserSignUp = () => {
         }
       })
     }
-  }, [user])
+  }, [user, router])
 
   const gsignin = (e) => {
     const provider = new GoogleAuthProvider()
@@ -43,7 +43,7 @@ const UserSignUp = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Back Button */}
         <Link href="/SignUp" className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-8">
@@ -63,7 +63,7 @@ const UserSignUp = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
+              <h2 className="text-3xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
                 Student Sign Up
               </h2>
               <p className="text-gray-600">Create your student account</p>
@@ -71,14 +71,14 @@ const UserSignUp = () => {
 
             <form onSubmit={(e) => e.preventDefault()}>
               {/* Email Input */}
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text font-medium">Email Address</span>
+              <div className="flex flex-col mb-4">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Email Address</span>
                 </label>
                 <input
                   type="email"
                   placeholder="you@example.com"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setuname(e.target.value)}
                   required
                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
@@ -86,15 +86,15 @@ const UserSignUp = () => {
               </div>
 
               {/* Password Input */}
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text font-medium">Password</span>
-                  <span className="label-text-alt text-gray-500">Min. 8 characters</span>
+              <div className="flex flex-col mb-4">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Password</span>
+                  <span className="text-xs text-gray-500">Min. 8 characters</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Create a strong password"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setpass(e.target.value)}
                   required
                   pattern=".{8,}"
@@ -102,14 +102,14 @@ const UserSignUp = () => {
               </div>
 
               {/* Confirm Password Input */}
-              <div className="form-control mb-6">
-                <label className="label">
-                  <span className="label-text font-medium">Confirm Password</span>
+              <div className="flex flex-col mb-6">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Confirm Password</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Re-enter your password"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setcpass(e.target.value)}
                   required
                   pattern=".{8,}"
@@ -176,7 +176,7 @@ const UserSignUp = () => {
         </div>
 
         {/* Benefits */}
-        <div className="mt-6 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+        <div className="mt-6 bg-white/60 backdrop-blur-xs rounded-lg p-4">
           <p className="text-sm text-gray-600 font-medium mb-2">As a student, you can:</p>
           <ul className="text-sm text-gray-600 space-y-1">
             <li className="flex items-center">

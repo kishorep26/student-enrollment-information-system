@@ -22,16 +22,17 @@ SEIS is a Next.js application that provides separate interfaces for students and
 
 ## Technology Stack
 
-- **Frontend**: Next.js 16, React 19
-- **Backend**: Firebase (Authentication, Firestore)
-- **Styling**: Tailwind CSS, DaisyUI
-- **Data Visualization**: D3.js
+- **Frontend**: Next.js 16 (App Router, Turbopack), React 19
+- **Backend**: Firebase JS SDK 13 (Authentication, Firestore), Cloud Functions for Firebase (Node.js 24, firebase-functions 7, firebase-admin 14)
+- **Styling**: Tailwind CSS 4, daisyUI 5
+- **Data Visualization**: D3.js 7
+- **Tooling**: ESLint 10 (flat config, eslint-config-next), Prettier 3
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18 or higher
+- Node.js 26 (see `.nvmrc`; Cloud Functions use Node.js 24)
 - Firebase account with a configured project
 - npm or yarn
 
@@ -69,6 +70,12 @@ NEXT_PUBLIC_collection_summaire=your-summaries-collection
 npm run dev
 ```
 
+5. Lint and build
+```bash
+npm run lint
+npm run build
+```
+
 Access the application at `http://localhost:3000`
 
 ## Firebase Setup
@@ -87,7 +94,23 @@ Each collection should contain documents with course IDs as document names. The 
 
 ## Deployment
 
-The application is designed to be deployed on Vercel. Ensure all environment variables are configured in your Vercel project settings before deployment.
+The application is designed to be deployed on Vercel (Node.js 26.x, set through `engines` in `package.json`; build command `next build`). Ensure all environment variables are configured in your Vercel project settings before deployment.
+
+Cloud Functions live in `firebase-functions/` and deploy with `npm run deploy` from `firebase-functions/functions` (requires the Firebase CLI).
+
+## Administrator Accounts
+
+Public sign-up only creates student accounts. Admin access is the `admin` custom claim on a Firebase Auth user:
+
+- **First admin (one-off bootstrap):** create the account through normal sign-up, then run with the project owner's credentials:
+  ```bash
+  cd firebase-functions/functions
+  gcloud auth application-default login        # or set GOOGLE_APPLICATION_CREDENTIALS
+  GCLOUD_PROJECT=<project-id> npm run grant-admin -- admin@example.com
+  ```
+- **Further admins:** an existing admin uses **Grant Admin Access** on the Admin Dashboard. The `addAdminRole` Cloud Function rejects callers whose token does not already carry `admin: true`.
+
+The new admin must sign out and back in for the claim to take effect. Function tests: `npm test` in `firebase-functions/functions`.
 
 ## User Roles
 
@@ -97,6 +120,7 @@ The application is designed to be deployed on Vercel. Ensure all environment var
 - Personal dashboard
 
 ### Administrator Account
+- Granted by an existing administrator (see Administrator Accounts)
 - Access to analytics dashboard
 - Enrollment data visualization
 - Course overview
