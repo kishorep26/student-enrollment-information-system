@@ -26,7 +26,7 @@ const Login = () => {
         }
       })
     }
-  }, [user])
+  }, [user, router])
 
   const gsignin = (e) => {
     const provider = new GoogleAuthProvider()
@@ -43,7 +43,7 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Back to Home */}
         <Link href="/" className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-8">
@@ -58,7 +58,7 @@ const Login = () => {
           <div className="card-body">
             {/* Header */}
             <div className="text-center mb-6">
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
+              <h2 className="text-3xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-2">
                 Welcome Back
               </h2>
               <p className="text-gray-600">Sign in to your account to continue</p>
@@ -66,14 +66,14 @@ const Login = () => {
 
             <form onSubmit={(e) => e.preventDefault()}>
               {/* Email Input */}
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text font-medium">Email Address</span>
+              <div className="flex flex-col mb-4">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Email Address</span>
                 </label>
                 <input
                   type="email"
                   placeholder="you@example.com"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setuname(e.target.value)}
                   required
                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
@@ -81,15 +81,15 @@ const Login = () => {
               </div>
 
               {/* Password Input */}
-              <div className="form-control mb-6">
-                <label className="label">
-                  <span className="label-text font-medium">Password</span>
-                  <span className="label-text-alt text-gray-500">Min. 8 characters</span>
+              <div className="flex flex-col mb-6">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Password</span>
+                  <span className="text-xs text-gray-500">Min. 8 characters</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Enter your password"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setpass(e.target.value)}
                   required
                   pattern=".{8,}"
@@ -142,7 +142,7 @@ const Login = () => {
               {/* Sign Up Link */}
               <div className="text-center mt-6">
                 <p className="text-gray-600">
-                  Don't have an account?{' '}
+                  Don&apos;t have an account?{' '}
                   <Link href="/SignUp" className="text-primary font-semibold hover:underline">
                     Sign up here
                   </Link>

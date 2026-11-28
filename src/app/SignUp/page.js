@@ -19,10 +19,10 @@ const SignUp = () => {
         }
       })
     }
-  }, [user])
+  }, [user, router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
       <div className="w-full max-w-4xl">
         {/* Back to Home */}
         <Link href="/" className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-8">
@@ -34,7 +34,7 @@ const SignUp = () => {
 
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-4">
             Create Your Account
           </h1>
           <p className="text-xl text-gray-600">Choose your account type to get started</p>

@@ -29,7 +29,7 @@ const NavBar = ({ pagename }) => {
           </label>
           <ul
             tabIndex={0}
-            className="menu dropdown-content rounded-box menu-sm z-[1] mt-3 w-56 bg-white p-2 shadow-xl border border-gray-100"
+            className="menu dropdown-content rounded-box menu-sm z-1 mt-3 w-56 bg-white p-2 shadow-xl border border-gray-100"
           >
             <li>
               <a
@@ -69,7 +69,7 @@ const NavBar = ({ pagename }) => {
       </div>
 
       <div className="navbar-center">
-        <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+        <span className="text-xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
           {pagename}
         </span>
       </div>

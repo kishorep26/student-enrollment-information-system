@@ -1,7 +1,7 @@
 'use client'
 import '../../globals.css'
 import NavBar from '../NavBar'
-import { useState, useRef, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuthContext } from '@/src/context/AuthContext'
 import { useRouter } from 'next/navigation'
 import addDataalerts from '@/src/firebase/firestore/adddataalerts'
@@ -11,48 +11,43 @@ const SetAlerts = () => {
   const [data, setdata] = useState('')
   const { user } = useAuthContext()
   const router = useRouter()
-  const opts = useRef([])
-  const isFirstRender = useRef(true)
-  const [op, setop] = useState(false)
+  const [opts, setopts] = useState([])
   const [enrolled, setenrolled] = useState(false)
   const [loading, setLoading] = useState(false)
-  const count = useRef(0)
+  const [count, setcount] = useState(0)
 
   useEffect(() => {
-    if (isFirstRender) {
-      isFirstRender.current = false
-      if (user != null) {
-        user.getIdTokenResult().then((idTokenResult) => {
-          if (idTokenResult.claims.admin) {
-            router.replace('/AdminDashBoard')
-          } else {
-            getalldocsalerts(user.uid).then((result, error) => {
-              if (result) {
-                count.current = result.send.pop()
-                opts.current = result.send
-                setop(true)
-                if (count.current >= 3) {
-                  alert('MAX ALERT REGISTRATION REACHED')
-                  router.replace('/UserDashBoard')
-                }
+    if (user != null) {
+      user.getIdTokenResult().then((idTokenResult) => {
+        if (idTokenResult.claims.admin) {
+          router.replace('/AdminDashBoard')
+        } else {
+          getalldocsalerts(user.uid).then((result, error) => {
+            if (result) {
+              const current = result.send.pop()
+              setcount(current)
+              setopts(result.send)
+              if (current >= 3) {
+                alert('MAX ALERT REGISTRATION REACHED')
+                router.replace('/UserDashBoard')
               }
-              if (error) console.log(error)
-            })
-          }
-        })
-      } else {
-        router.replace('/Login')
-      }
+            }
+            if (error) console.log(error)
+          })
+        }
+      })
+    } else {
+      router.replace('/Login')
     }
-  }, [user, enrolled])
+  }, [user, enrolled, router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50">
       <NavBar pagename={'Set Alerts'} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header Section */}
-        <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg p-8 mb-8 border border-white/20">
+        <div className="bg-white/70 backdrop-blur-xs rounded-2xl shadow-lg p-8 mb-8 border border-white/20">
           <div className="flex items-center mb-4">
             <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -69,28 +64,27 @@ const SetAlerts = () => {
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="stroke-current shrink-0 w-6 h-6">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span>You can set up alerts for a maximum of 3 courses. Currently active: {count.current}/3</span>
+            <span>You can set up alerts for a maximum of 3 courses. Currently active: {count}/3</span>
           </div>
         </div>
 
         {/* Alert Selection Section */}
-        <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-lg p-8 border border-white/20">
+        <div className="bg-white/70 backdrop-blur-xs rounded-2xl shadow-lg p-8 border border-white/20">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Select a Course for Alerts</h2>
 
           <div className="space-y-6">
-            <div className="form-control w-full">
-              <label className="label">
-                <span className="label-text font-medium">Available Courses</span>
-                <span className="label-text-alt">{opts.current.length} courses available</span>
+            <div className="flex flex-col w-full">
+              <label className="flex items-center justify-between px-1 py-2 select-none">
+                <span className="text-sm font-medium">Available Courses</span>
+                <span className="text-xs">{opts.length} courses available</span>
               </label>
               <select
-                className="select select-bordered w-full focus:select-primary"
+                className="select w-full focus:select-primary"
                 defaultValue={'Choose a Course'}
                 onChange={(e) => setdata(e.target.value)}
               >
                 <option disabled>Choose a Course</option>
-                {op &&
-                  opts.current.map((ele) => {
+                {opts.map((ele) => {
                     return <option key={ele}>{ele}</option>
                   })}
               </select>
@@ -128,14 +122,14 @@ const SetAlerts = () => {
                 <svg xmlns="http://www.w3.org/2000/svg" className="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <span>Successfully set up alert for '{data}'</span>
+                <span>Successfully set up alert for &lsquo;{data}&rsquo;</span>
               </div>
             )}
           </div>
         </div>
 
         {/* Info Section */}
-        <div className="mt-8 bg-white/60 backdrop-blur-sm rounded-lg p-6 border border-white/20">
+        <div className="mt-8 bg-white/60 backdrop-blur-xs rounded-lg p-6 border border-white/20">
           <h3 className="font-semibold text-gray-900 mb-3">What are Course Alerts?</h3>
           <ul className="space-y-2 text-sm text-gray-600">
             <li className="flex items-start">

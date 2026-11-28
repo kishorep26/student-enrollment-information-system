@@ -28,7 +28,7 @@ const AdminSignUp = () => {
         }
       })
     }
-  }, [user])
+  }, [user, router])
 
   const gsignin = (e) => {
     const provider = new GoogleAuthProvider()
@@ -51,7 +51,7 @@ const AdminSignUp = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Back Button */}
         <Link href="/SignUp" className="inline-flex items-center text-gray-600 hover:text-gray-900 mb-8">
@@ -71,7 +71,7 @@ const AdminSignUp = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+              <h2 className="text-3xl font-bold bg-linear-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
                 Admin Sign Up
               </h2>
               <p className="text-gray-600">Create your administrator account</p>
@@ -87,14 +87,14 @@ const AdminSignUp = () => {
 
             <form onSubmit={(e) => e.preventDefault()}>
               {/* Email Input */}
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text font-medium">Email Address</span>
+              <div className="flex flex-col mb-4">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Email Address</span>
                 </label>
                 <input
                   type="email"
                   placeholder="admin@example.com"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setuname(e.target.value)}
                   required
                   pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
@@ -102,15 +102,15 @@ const AdminSignUp = () => {
               </div>
 
               {/* Password Input */}
-              <div className="form-control mb-4">
-                <label className="label">
-                  <span className="label-text font-medium">Password</span>
-                  <span className="label-text-alt text-gray-500">Min. 8 characters</span>
+              <div className="flex flex-col mb-4">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Password</span>
+                  <span className="text-xs text-gray-500">Min. 8 characters</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Create a strong password"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setpass(e.target.value)}
                   required
                   pattern=".{8,}"
@@ -118,14 +118,14 @@ const AdminSignUp = () => {
               </div>
 
               {/* Confirm Password Input */}
-              <div className="form-control mb-6">
-                <label className="label">
-                  <span className="label-text font-medium">Confirm Password</span>
+              <div className="flex flex-col mb-6">
+                <label className="flex items-center justify-between px-1 py-2 select-none">
+                  <span className="text-sm font-medium">Confirm Password</span>
                 </label>
                 <input
                   type="password"
                   placeholder="Re-enter your password"
-                  className="input input-bordered w-full focus:input-primary"
+                  className="input w-full focus:input-primary"
                   onChange={(e) => setcpass(e.target.value)}
                   required
                   pattern=".{8,}"
@@ -216,7 +216,7 @@ const AdminSignUp = () => {
         </div>
 
         {/* Benefits */}
-        <div className="mt-6 bg-white/60 backdrop-blur-sm rounded-lg p-4">
+        <div className="mt-6 bg-white/60 backdrop-blur-xs rounded-lg p-4">
           <p className="text-sm text-gray-600 font-medium mb-2">As an admin, you can:</p>
           <ul className="text-sm text-gray-600 space-y-1">
             <li className="flex items-center">

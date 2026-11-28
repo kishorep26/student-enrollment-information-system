@@ -11,10 +11,10 @@ import getdocsbyuidalerts from '@/src/firebase/firestore/getdocsalerts'
 const UserDashboard = () => {
   const router = useRouter()
   const { user } = useAuthContext()
-  const eref = useRef([]) //id of enrolled courses
+  const [enrolledIds, setEnrolledIds] = useState([]) // ids of enrolled courses
   const [en, seten] = useState(false)
   const [an, setan] = useState(false)
-  const aref = useRef([]) // ids of alerted courses
+  const [alertIds, setAlertIds] = useState([]) // ids of alerted courses
   const isFirstRender = useRef(true)
   const [changed, setchanged] = useState(false)
 
@@ -28,14 +28,14 @@ const UserDashboard = () => {
           } else {
             getdocsbyuidseis(user.uid).then((result, error) => {
               if (result && result.send.length > 0) {
-                eref.current = result.send
+                setEnrolledIds(result.send)
                 seten(true)
               }
               if (error) console.log(error)
             })
             getdocsbyuidalerts(user.uid).then((result, error) => {
               if (result && result.send.length > 0) {
-                aref.current = result.send
+                setAlertIds(result.send)
                 setan(true)
               }
               if (error) console.log(error)
@@ -46,10 +46,10 @@ const UserDashboard = () => {
         router.replace('/Login')
       }
     }
-  }, [user, changed])
+  }, [user, changed, router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 via-indigo-50 to-purple-50">
       <NavBar pagename={'Student Dashboard'} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -97,7 +97,7 @@ const UserDashboard = () => {
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900">Your Enrolled Courses</h2>
-              <p className="text-gray-600">Courses you're currently enrolled in for this semester</p>
+              <p className="text-gray-600">Courses you&apos;re currently enrolled in for this semester</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ const UserDashboard = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold text-gray-700 mb-2">No Courses Yet</h3>
-              <p className="text-gray-500 mb-6">You haven't enrolled in any courses yet. Start by adding some!</p>
+              <p className="text-gray-500 mb-6">You haven&apos;t enrolled in any courses yet. Start by adding some!</p>
               <button
                 className="btn btn-primary"
                 onClick={() => router.push('/UserDashBoard/AddCourses')}
@@ -121,7 +121,7 @@ const UserDashboard = () => {
 
           {en && user != null && (
             <Tabled
-              data={eref.current}
+              data={enrolledIds}
               rend={'courses'}
               setchanged={setchanged}
               uid={user.uid}
@@ -164,7 +164,7 @@ const UserDashboard = () => {
 
           {an && user != null && (
             <Tabled
-              data={aref.current}
+              data={alertIds}
               rend={'alerts'}
               setchanged={setchanged}
               uid={user.uid}

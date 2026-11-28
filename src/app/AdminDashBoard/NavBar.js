@@ -10,7 +10,7 @@ const AdminNavBar = ({ username }) => {
   return (
     <div className="navbar bg-white shadow-md sticky top-0 z-50">
       <div className="navbar-start">
-        <span className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+        <span className="text-2xl font-bold bg-linear-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
           SEIS Admin
         </span>
       </div>
