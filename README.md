@@ -22,16 +22,17 @@ SEIS is a Next.js application that provides separate interfaces for students and
 
 ## Technology Stack
 
-- **Frontend**: Next.js 16, React 19
-- **Backend**: Firebase (Authentication, Firestore)
-- **Styling**: Tailwind CSS, DaisyUI
-- **Data Visualization**: D3.js
+- **Frontend**: Next.js 16 (App Router, Turbopack), React 19
+- **Backend**: Firebase JS SDK 13 (Authentication, Firestore), Cloud Functions for Firebase (Node.js 24, firebase-functions 7, firebase-admin 14)
+- **Styling**: Tailwind CSS 4, daisyUI 5
+- **Data Visualization**: D3.js 7
+- **Tooling**: ESLint 10 (flat config, eslint-config-next), Prettier 3
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18 or higher
+- Node.js 26 (see `.nvmrc`; Cloud Functions use Node.js 24)
 - Firebase account with a configured project
 - npm or yarn
 
@@ -69,6 +70,12 @@ NEXT_PUBLIC_collection_summaire=your-summaries-collection
 npm run dev
 ```
 
+5. Lint and build
+```bash
+npm run lint
+npm run build
+```
+
 Access the application at `http://localhost:3000`
 
 ## Firebase Setup
@@ -87,7 +94,9 @@ Each collection should contain documents with course IDs as document names. The 
 
 ## Deployment
 
-The application is designed to be deployed on Vercel. Ensure all environment variables are configured in your Vercel project settings before deployment.
+The application is designed to be deployed on Vercel (Node.js 26.x, set through `engines` in `package.json`; build command `next build`). Ensure all environment variables are configured in your Vercel project settings before deployment.
+
+Cloud Functions live in `firebase-functions/` and deploy with `npm run deploy` from `firebase-functions/functions` (requires the Firebase CLI).
 
 ## User Roles
 
