@@ -98,6 +98,20 @@ The application is designed to be deployed on Vercel (Node.js 26.x, set through 
 
 Cloud Functions live in `firebase-functions/` and deploy with `npm run deploy` from `firebase-functions/functions` (requires the Firebase CLI).
 
+## Administrator Accounts
+
+Public sign-up only creates student accounts. Admin access is the `admin` custom claim on a Firebase Auth user:
+
+- **First admin (one-off bootstrap):** create the account through normal sign-up, then run with the project owner's credentials:
+  ```bash
+  cd firebase-functions/functions
+  gcloud auth application-default login        # or set GOOGLE_APPLICATION_CREDENTIALS
+  GCLOUD_PROJECT=<project-id> npm run grant-admin -- admin@example.com
+  ```
+- **Further admins:** an existing admin uses **Grant Admin Access** on the Admin Dashboard. The `addAdminRole` Cloud Function rejects callers whose token does not already carry `admin: true`.
+
+The new admin must sign out and back in for the claim to take effect. Function tests: `npm test` in `firebase-functions/functions`.
+
 ## User Roles
 
 ### Student Account
@@ -106,6 +120,7 @@ Cloud Functions live in `firebase-functions/` and deploy with `npm run deploy` f
 - Personal dashboard
 
 ### Administrator Account
+- Granted by an existing administrator (see Administrator Accounts)
 - Access to analytics dashboard
 - Enrollment data visualization
 - Course overview

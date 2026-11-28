@@ -5,6 +5,7 @@ import NavBar from './NavBar'
 import { useAuthContext } from '@/src/context/AuthContext'
 import { useRouter } from 'next/navigation'
 import LineGraph from './LineGraph'
+import GrantAdmin from './GrantAdmin'
 import getsummaire from '@/src/firebase/firestore/getsummaire'
 import getalldocssummaire from '@/src/firebase/firestore/getalldocssummaire'
 
@@ -145,6 +146,8 @@ const AdminDashboard = () => {
               <p className="text-gray-500">Select a course above to view enrollment analytics</p>
             </div>
           )}
+
+          <GrantAdmin />
         </div>
       </div>
     )
