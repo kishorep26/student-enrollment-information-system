@@ -4,23 +4,15 @@
 const functions = require('firebase-functions/v1')
 const { onSchedule } = require('firebase-functions/v2/scheduler')
 const admin = require('firebase-admin')
+const { grantAdminRole } = require('./admin-role')
 
 admin.initializeApp()
 
-exports.addAdminRole = functions.https.onCall((data, context) => {
-  return admin
-    .auth()
-    .getUserByEmail(data.email)
-    .then((user) => {
-      return admin.auth().setCustomUserClaims(user.uid, { admin: true })
-    })
-    .then(() => {
-      return { message: `Success admin ${data.email}` }
-    })
-    .catch((err) => {
-      return err
-    })
-})
+// Only an existing admin can grant the admin role. The first admin is created
+// with scripts/grant-admin.js (see README).
+exports.addAdminRole = functions.https.onCall((data, context) =>
+  grantAdminRole(data, context, admin.auth())
+)
 
 // Daily enrollment summary counter
 exports.summarize = onSchedule('every day 03:50', async () => {
