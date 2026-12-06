@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { Inter } from 'next/font/google'
 import { AuthContextProvider } from '@/src/context/AuthContext'
@@ -13,6 +14,7 @@ export default function RootLayout({ children }) {
     <html lang='en' data-theme='dark'>
       <body className={inter.className}>
         <AuthContextProvider>{children}</AuthContextProvider>
+        <Analytics />
       </body>
     </html>
   )
