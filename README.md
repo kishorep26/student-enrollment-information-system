@@ -25,7 +25,7 @@ SEIS is a Next.js application that streamlines the course enrollment process for
 ## Technology Stack
 
 - **Frontend**: Next.js 16 (App Router, Turbopack), React 19
-- **Backend**: Firebase JS SDK 13 (Authentication, Firestore), Next.js API routes with the Firebase Admin SDK (firebase-admin 14) and a daily Vercel Cron job
+- **Backend**: Firebase JS SDK 13 (Authentication, Firestore), Next.js API routes (Firebase Auth and Firestore admin calls over Google's REST APIs, tokens verified with `jose`) and a daily Vercel Cron job
 - **Styling**: Tailwind CSS 4, daisyUI 5
 - **Data Visualization**: D3.js 7
 - **Tooling**: ESLint 10 (flat config, eslint-config-next), Prettier 3

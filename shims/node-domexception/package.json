@@ -1,8 +1,0 @@
-{
-  "name": "node-domexception",
-  "version": "1.0.0-native",
-  "description": "Stand-in for the deprecated node-domexception: Node 17+ has DOMException built in.",
-  "main": "index.js",
-  "license": "MIT",
-  "private": true
-}

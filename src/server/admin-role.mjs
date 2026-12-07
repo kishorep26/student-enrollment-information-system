@@ -18,7 +18,7 @@ export class AdminRoleError extends Error {
  *
  * @param {unknown} email requested account email
  * @param {{ uid: string, admin?: unknown } | null} caller verified ID token of the caller
- * @param {Pick<import('firebase-admin/auth').Auth, 'getUserByEmail' | 'setCustomUserClaims'>} adminAuth
+ * @param {ReturnType<typeof import('./google.mjs').identityToolkit>} adminAuth
  * @returns {Promise<{ message: string }>}
  */
 export async function grantAdminRole(email, caller, adminAuth) {

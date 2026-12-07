@@ -1,7 +1,7 @@
 // Daily enrollment summary: for every enrollment document, record today's entry count.
 
 /**
- * @param {import('firebase-admin/firestore').Firestore} db
+ * @param {ReturnType<typeof import('./google.mjs').firestore>} db
  * @param {Date} [now]
  * @returns {Promise<{ date: string, updated: number }>}
  */
