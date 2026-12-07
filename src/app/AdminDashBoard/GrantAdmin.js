@@ -1,11 +1,11 @@
 'use client'
 import { useState } from 'react'
-import { getFunctions, httpsCallable } from 'firebase/functions'
-import firebase_app from '@/src/firebase/config'
+import { useAuthContext } from '@/src/context/AuthContext'
 
 // Lets a signed-in administrator grant admin access to another existing account.
-// The addAdminRole Cloud Function enforces that the caller is an admin.
+// The /api/admin/grant route verifies the caller's ID token and admin claim.
 const GrantAdmin = () => {
+  const { user } = useAuthContext()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -15,9 +15,17 @@ const GrantAdmin = () => {
     setLoading(true)
     setStatus(null)
     try {
-      const addAdminRole = httpsCallable(getFunctions(firebase_app), 'addAdminRole')
-      const result = await addAdminRole({ email })
-      setStatus({ ok: true, message: result.data.message })
+      const res = await fetch('/api/admin/grant', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${await user.getIdToken()}`,
+        },
+        body: JSON.stringify({ email }),
+      })
+      const result = await res.json()
+      if (!res.ok) throw new Error(result.error ?? 'Could not grant admin access.')
+      setStatus({ ok: true, message: result.message })
       setEmail('')
     } catch (err) {
       setStatus({ ok: false, message: err.message })
